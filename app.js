@@ -176,3 +176,36 @@ fetch('data.json')
     loadingState.textContent = 'Impossible de charger les recettes. Vérifiez le fichier data.json.';
     loadingState.hidden = false;
   });
+
+document.getElementById('form-recette').addEventListener('submit', (event) => {
+  event.preventDefault();
+  const formData = new FormData(event.currentTarget);
+  const titre = String(formData.get('titre') || '').trim();
+  const ingredients = String(formData.get('ingredients') || '').trim();
+  const messagesErreurs = [];
+
+  if (titre.length < 3) messagesErreurs.push('Erreur : le nom de la recette doit contenir au moins 3 caractères.');
+  if (ingredients.length < 3) messagesErreurs.push('Erreur : les ingrédients doivent contenir au moins 3 caractères.');
+
+  const erreurs = document.getElementById('erreurs');
+  if (messagesErreurs.length > 0) {
+    erreurs.textContent = messagesErreurs.join(' ');
+    erreurs.hidden = false;
+    return;
+  }
+
+  erreurs.textContent = '';
+  erreurs.hidden = true;
+  toutesLesRecettes.unshift({
+    id: Date.now(),
+    titre,
+    ingredients,
+    temps: 15,
+    difficulte: "Facile",
+    image: "images/fresh%20salad%20bowl.jpg"
+  });
+  event.currentTarget.reset();
+  afficherRecettes(toutesLesRecettes);
+  emptyState.hidden = true;
+  resultCount.textContent = `${toutesLesRecettes.length} recettes`;
+});

@@ -251,6 +251,16 @@
           <button class="full-button" type="button" data-go="filters">⚙ Filtres avancés</button>
         </section>
 
+        <form id="form-recette" class="hero">
+          <h2>Proposer une recette express</h2>
+          <label class="search-label" for="nouveau-titre">Nom de la recette</label>
+          <input class="search-input" id="nouveau-titre" name="titre" type="text">
+          <label class="search-label" for="nouveaux-ingredients">Ingrédients principaux</label>
+          <input class="search-input" id="nouveaux-ingredients" name="ingredients" type="text">
+          <button class="primary-button" type="submit">Ajouter la recette</button>
+          <p id="erreurs" class="state-message" hidden></p>
+        </form>
+
         <section aria-labelledby="results-title">
           <div class="section-heading"><h2 id="results-title">Résultats</h2><span class="result-count" id="result-count">3 recettes</span></div>
           <div class="state-message" id="loading-state" role="status" hidden>Recherche en cours...</div>
