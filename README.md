@@ -4,7 +4,7 @@
 ## 🎨 Évaluation M291 - Liens directs
 
 - **Dossier Design Recette Express :** [Consulter le Dossier Design complet](./design/)
-- **Prototype Web (index.html) :** [Ouvrir le prototype Recette Express](./index.html)
+- **Prototype Web (index.html) :** [Ouvrir le prototype Recette Express](https://volcanohg.github.io/M291-Volkan/)
 
 ## 📌 Présentation du Projet
 **Recette Express** est une application web Mobile First conçue pour permettre aux étudiants de trouver rapidement une idée de repas avec les ingrédients disponibles dans leur réfrigérateur.
