@@ -40,3 +40,7 @@ _Repo cloné et ouvert dans VS Code._
 
 Les fiches ajoutées par le formulaire restent affichées jusqu'au rechargement de la page : il n'y a pas de serveur pour les enregistrer.
 
+## Micro-interactions (UX)
+
+Le survol élève légèrement les cartes et les boutons principaux pour signaler les éléments interactifs. Le fondu d’apparition rend l’arrivée des recettes plus lisible. Après l’ajout réussi, le bouton confirme l’action pendant une seconde pour rassurer la personne.
+

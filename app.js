@@ -9,6 +9,9 @@ let selectedTime = 'all';
 let darkMode = false;
 let portions = 1;
 let lastFocusedElement;
+let feedbackAjoutTimer;
+const boutonAjoutRecette = document.querySelector('#form-recette button[type="submit"]');
+const texteBoutonAjout = boutonAjoutRecette.textContent;
 
 function afficherRecettes(liste) {
   recipeList.replaceChildren();
@@ -208,4 +211,11 @@ document.getElementById('form-recette').addEventListener('submit', (event) => {
   afficherRecettes(toutesLesRecettes);
   emptyState.hidden = true;
   resultCount.textContent = `${toutesLesRecettes.length} recettes`;
+  boutonAjoutRecette.classList.add('pris');
+  boutonAjoutRecette.textContent = '✓ Recette ajoutée !';
+  window.clearTimeout(feedbackAjoutTimer);
+  feedbackAjoutTimer = window.setTimeout(() => {
+    boutonAjoutRecette.classList.remove('pris');
+    boutonAjoutRecette.textContent = texteBoutonAjout;
+  }, 1000);
 });

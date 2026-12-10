@@ -129,6 +129,7 @@
     .screen.is-active { display: block; }
 
     @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fondu { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
     @keyframes gentle-shake {
       0%, 76%, 100% { transform: rotate(0); }
       78% { transform: rotate(-1.2deg); }
@@ -162,7 +163,7 @@
     .section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
     .result-count { color: var(--muted); font-size: .84rem; }
     .recipe-list { display: grid; gap: 14px; }
-    .recipe-card { position: relative; display: grid; grid-template-columns: 112px minmax(0, 1fr); overflow: hidden; border-radius: 20px; background: var(--card-bg); box-shadow: var(--card-shadow); }
+    .recipe-card { position: relative; display: grid; grid-template-columns: 112px minmax(0, 1fr); overflow: hidden; border-radius: 20px; background: var(--card-bg); box-shadow: var(--card-shadow); transition: transform .2s ease, box-shadow .2s ease; animation: fondu 0.35s ease; }
     .recipe-card::after { content: ">"; position: absolute; right: 12px; top: 50%; color: var(--brick); font-size: 1.5rem; line-height: 1; transform: translateY(-50%); }
     .recipe-image, .dish-photo { overflow: hidden; background: linear-gradient(135deg, #d4e2cf, #f4e4c9); }
     .recipe-image img, .dish-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -172,8 +173,13 @@
     .recipe-meta span { padding: 4px 8px; border-radius: 999px; background: var(--badge-green); }
     .recipe-meta span + span { color: var(--badge-ochre-text); background: var(--badge-ochre); }
     .recipe-ingredients { margin: 0 0 12px; color: var(--muted); font-size: .9rem; }
-    .primary-button { width: 100%; border-radius: 24px; color: #fff; background: var(--brick); border-color: var(--brick); box-shadow: 0 7px 14px rgba(224, 90, 71, .2); }
+    .primary-button { width: 100%; border-radius: 24px; color: #fff; background: var(--brick); border-color: var(--brick); box-shadow: 0 7px 14px rgba(224, 90, 71, .2); transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease, border-color .2s ease; }
     .primary-button:hover { background: var(--brick-dark); border-color: var(--brick-dark); }
+    .primary-button.pris { background: #1c6b58; border-color: #1c6b58; transform: scale(0.98); }
+    @media (hover: hover) {
+      .recipe-card:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(0, 0, 0, .12); }
+      .primary-button:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(224, 90, 71, .3); }
+    }
     .back-to-top { display: block; margin: 22px auto 0; border-color: var(--line); background: var(--cream-deep); }
     .state-message { margin: 14px 0; padding: 16px; border: 1px dashed var(--brick); border-radius: 12px; color: var(--brick-dark); background: #fff4ef; }
     [hidden] { display: none !important; }
