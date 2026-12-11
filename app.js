@@ -13,6 +13,8 @@ const quickFilterInput = document.getElementById('filtre-rapide');
 const loadingState = document.getElementById('loading-state');
 const emptyState = document.getElementById('empty-state');
 const resultCount = document.getElementById('result-count');
+const boutonCuisiner = document.getElementById('cooked-button');
+const texteBoutonCuisiner = 'Je cuisine !';
 let toutesLesRecettes = [];
 let selectedTime = 'all';
 let darkMode = false;
@@ -176,7 +178,7 @@ function showScreen(name, triggerElement) {
       }
       detailScreen.classList.remove('is-active', 'desktop-detail-overlay');
       homeScreen.classList.add('is-active');
-      quickFiltersPanel.append(filtersScreen);
+      quickFiltersPanel.after(filtersScreen);
       filtersScreen.classList.add('is-active', 'desktop-filters-inline');
       advancedFiltersButton.setAttribute('aria-expanded', 'true');
       return;
@@ -248,13 +250,26 @@ function closeMenu() {
   if (lastFocusedElement) lastFocusedElement.focus();
 }
 
+function reinitialiserFeedbackCuisine() {
+  boutonCuisiner.classList.remove('is-cooked');
+  boutonCuisiner.disabled = false;
+  boutonCuisiner.textContent = texteBoutonCuisiner;
+}
+
 document.addEventListener('click', (event) => {
   if (!(event.target instanceof Element)) return;
   const control = event.target.closest('[data-go]');
   if (!control || (control.matches('.recipe-card') && !window.matchMedia('(min-width: 768px)').matches)) return;
   event.preventDefault();
+  if (control.dataset.go === 'detail') reinitialiserFeedbackCuisine();
   showScreen(control.dataset.go, control);
   overlay.hidden = true;
+});
+
+detailScreen.addEventListener('click', (event) => {
+  if (event.target === detailScreen && detailScreen.classList.contains('desktop-detail-overlay')) {
+    showScreen('home');
+  }
 });
 
 window.addEventListener('resize', () => {
@@ -300,7 +315,16 @@ document.getElementById('menu-open').addEventListener('click', (event) => {
 });
 document.getElementById('menu-close').addEventListener('click', closeMenu);
 overlay.addEventListener('click', (event) => { if (event.target === overlay) closeMenu(); });
-document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && !overlay.hidden) closeMenu(); });
+document.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape') return;
+  if (!overlay.hidden) {
+    closeMenu();
+    return;
+  }
+  if (window.matchMedia('(min-width: 768px)').matches && detailScreen.classList.contains('desktop-detail-overlay')) {
+    showScreen('home');
+  }
+});
 document.getElementById('about-button').addEventListener('click', () => alert('Recette Express vous aide à cuisiner simplement, avec les ingrédients du quotidien.'));
 document.getElementById('dark-mode-button').addEventListener('click', (event) => {
   darkMode = !darkMode;
@@ -328,9 +352,10 @@ document.getElementById('portion-plus').addEventListener('click', () => {
   portions = Math.min(8, portions + 1);
   document.getElementById('portion-value').textContent = `${portions} personne${portions > 1 ? 's' : ''}`;
 });
-document.getElementById('cooked-button').addEventListener('click', (event) => {
-  event.currentTarget.textContent = '✓ Bravo, c’est cuisiné !';
-  event.currentTarget.disabled = true;
+boutonCuisiner.addEventListener('click', () => {
+  boutonCuisiner.classList.add('is-cooked');
+  boutonCuisiner.textContent = '✓ Bravo, c’est cuisiné !';
+  boutonCuisiner.disabled = true;
 });
 updateFilterCount();
 
