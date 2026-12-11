@@ -6,8 +6,6 @@
   <meta name="description" content="Recette Express, trouver une recette rapidement avec ce que vous avez dans votre frigo.">
   <title>Recette Express</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Quicksand:wght@600;700&display=swap');
-
     :root {
       --cream: #faf6ee;
       --cream-deep: #f9eed9;
@@ -68,7 +66,7 @@
 
     body::before {
       z-index: -2;
-      background: url("images/kitchen.jpg") center / cover fixed;
+      background: url("images/bg-cuisine.jpg") center / cover fixed;
       filter: blur(6px);
       opacity: .42;
       transform: scale(1.04);
@@ -104,7 +102,7 @@
       width: min(100% - 20px, 390px);
       min-height: 100vh;
       margin: 0 auto;
-      background: linear-gradient(rgba(250, 246, 238, .84), rgba(250, 246, 238, .84)), url("images/kitchen.jpg") center / cover fixed;
+      background: linear-gradient(rgba(250, 246, 238, .84), rgba(250, 246, 238, .84)), url("images/bg-cuisine.jpg") center / cover fixed;
       box-shadow: var(--shadow);
     }
 
@@ -125,7 +123,7 @@
     .brand { display: inline-flex; align-items: center; gap: 10px; color: #fff; font-family: "Quicksand", sans-serif; font-size: 1.38rem; font-weight: 700; }
     .brand-logo { display: block; width: 48px; height: 48px; object-fit: contain; }
     .menu-button { border-color: rgba(255, 255, 255, .7); border-radius: 999px; color: var(--brick-dark); background: #fff; }
-    .screen { display: none; padding: 22px 16px 112px; animation: rise .35s ease both; }
+    .screen { display: none; padding: 22px 16px 112px; animation: rise .15s ease both; }
     .screen.is-active { display: block; }
 
     @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
@@ -152,6 +150,7 @@
     .search-question { margin-bottom: 18px; animation: gentle-shake 6s ease-in-out infinite; transform-origin: center; }
     .search-label { display: block; margin-bottom: 7px; font-weight: 700; }
     .search-input { width: 100%; min-height: 52px; border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; color: var(--ink); background: var(--card-bg); }
+    .quick-filter-input { width: 100%; min-height: 44px; margin-bottom: 14px; border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; color: var(--ink); background: #fff; }
     .secondary-button { margin-top: 10px; border-color: var(--line); border-radius: 999px; background: var(--card-bg); }
 
     .quick-filters { margin-bottom: 26px; }
@@ -163,17 +162,19 @@
     .section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
     .result-count { color: var(--muted); font-size: .84rem; }
     .recipe-list { display: grid; gap: 14px; }
-    .recipe-card { position: relative; display: grid; grid-template-columns: 112px minmax(0, 1fr); overflow: hidden; border-radius: 20px; background: var(--card-bg); box-shadow: var(--card-shadow); transition: transform .2s ease, box-shadow .2s ease; animation: fondu 0.35s ease; }
+    .recipe-card { position: relative; display: grid; grid-template-columns: 126px minmax(0, 1fr); overflow: hidden; border-radius: 20px; background: var(--card-bg); box-shadow: var(--card-shadow); transition: transform .2s ease, box-shadow .2s ease; animation: fondu .15s ease backwards; }
     .recipe-card::after { content: ">"; position: absolute; right: 12px; top: 50%; color: var(--brick); font-size: 1.5rem; line-height: 1; transform: translateY(-50%); }
     .recipe-image, .dish-photo { overflow: hidden; background: linear-gradient(135deg, #d4e2cf, #f4e4c9); }
     .recipe-image img, .dish-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
-    .recipe-image { min-height: 100%; border-radius: 16px; margin: 8px 0 8px 8px; }
+    .recipe-image img { background-color: #e8e1d5; }
+    .recipe-image { width: 110px; height: 110px; min-height: 110px; border-radius: 12px; margin: 8px; }
     .recipe-body { min-width: 0; padding: 14px 30px 14px 14px; }
     .recipe-meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; color: var(--badge-green-text); font-size: .82rem; }
     .recipe-meta span { padding: 4px 8px; border-radius: 999px; background: var(--badge-green); }
     .recipe-meta span + span { color: var(--badge-ochre-text); background: var(--badge-ochre); }
     .recipe-ingredients { margin: 0 0 12px; color: var(--muted); font-size: .9rem; }
     .primary-button { width: 100%; border-radius: 24px; color: #fff; background: var(--brick); border-color: var(--brick); box-shadow: 0 7px 14px rgba(224, 90, 71, .2); transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease, border-color .2s ease; }
+    #form-recette .primary-button { margin-top: 16px; }
     .primary-button:hover { background: var(--brick-dark); border-color: var(--brick-dark); }
     .primary-button.pris { background: #1c6b58; border-color: #1c6b58; transform: scale(0.98); }
     @media (hover: hover) {
@@ -228,7 +229,32 @@
     .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 
     @media (min-width: 700px) { .app-shell { margin: 24px auto; min-height: calc(100vh - 48px); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; } }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+    @media (min-width: 768px) {
+      .app-shell { width: calc(100% - 48px); max-width: 1120px; margin: 0 auto; padding: 24px; }
+      #screen-home { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
+      #screen-home > .hero:first-child { grid-column: 1; grid-row: 1; }
+      #screen-home > .quick-filters { grid-column: 1; grid-row: 2; }
+      #screen-home > #form-recette { grid-column: 2; grid-row: 1 / span 2; }
+      #screen-home > section[aria-labelledby="results-title"] { grid-column: 1 / -1; }
+      #screen-home > .back-to-top { grid-column: 1 / -1; }
+      .recipe-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+      .recipe-card[data-go="detail"] { cursor: pointer; }
+      #screen-filters.desktop-filters-inline { display: block; grid-column: 1 / -1; margin-top: 12px; padding: 0; }
+      #screen-filters.desktop-filters-inline .filters-panel { max-height: min(72vh, 720px); overflow-y: auto; overscroll-behavior: contain; }
+      #screen-detail.desktop-detail-overlay { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; overflow-y: auto; padding: 24px; background: rgba(31, 41, 35, .58); }
+      #screen-detail.desktop-detail-overlay .detail-top, #screen-detail.desktop-detail-overlay .detail-panel { width: min(100%, 760px); }
+      #screen-detail.desktop-detail-overlay .detail-panel { max-height: calc(100vh - 96px); overflow-y: auto; }
+    }
+    @media (min-width: 1024px) {
+      .recipe-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .recipe-card { min-width: 0; }
+      .recipe-body { padding: 14px 26px 14px 12px; }
+      .recipe-body h3, .recipe-ingredients { overflow-wrap: anywhere; }
+      .recipe-meta { gap: 4px; }
+      .recipe-meta span { padding: 4px 6px; font-size: .78rem; }
+      .recipe-card .primary-button { min-width: 0; padding: 8px; font-size: .88rem; line-height: 1.2; overflow-wrap: anywhere; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } .recipe-card { animation-delay: 0ms !important; } }
   </style>
 </head>
 <body>
@@ -254,7 +280,7 @@
             <button class="quick-button" type="button" data-time="30">&lt; 30 min</button>
             <button class="quick-button is-selected" type="button" data-time="all">Tous</button>
           </div>
-          <button class="full-button" type="button" data-go="filters">⚙ Filtres avancés</button>
+          <button class="full-button" type="button" data-go="filters" aria-expanded="false" aria-controls="screen-filters">⚙ Filtres avancés</button>
         </section>
 
         <form id="form-recette" class="hero">
@@ -268,6 +294,7 @@
         </form>
 
         <section aria-labelledby="results-title">
+          <input class="quick-filter-input" type="search" id="filtre-rapide" placeholder="Filtrer rapidement les résultats (ex. omelette, poulet)..." aria-label="Filtrer rapidement les résultats">
           <div class="section-heading"><h2 id="results-title">Résultats</h2><span class="result-count" id="result-count">3 recettes</span></div>
           <div class="state-message" id="loading-state" role="status" hidden>Recherche en cours...</div>
           <div class="state-message" id="empty-state" role="status" hidden>Aucune recette trouvée. Essayez un autre ingrédient.</div>
@@ -280,7 +307,7 @@
         <div class="detail-top"><button class="back-button" type="button" data-go="home">← Retour à la liste</button></div>
         <article class="detail-panel" id="recipe-detail">
           <header class="detail-title"><p class="eyebrow">Fiche recette</p><h1 id="detail-title">Omelette aux tomates</h1><p class="detail-meta"><span>◷ 10 min</span><span>⚡ Facile</span></p><div class="portion-control" aria-label="Nombre de portions"><button class="stepper" type="button" id="portion-minus" aria-label="Retirer une portion">−</button><span class="portion-value" id="portion-value">1 personne</span><button class="stepper" type="button" id="portion-plus" aria-label="Ajouter une portion">+</button></div></header>
-          <div class="dish-photo"><img src="images/tomato%20omelette.jpg" alt="Omelette aux tomates avec salade et avocat"></div>
+          <div class="dish-photo"><img src="images/tomato%20omelette.jpg" alt="Omelette aux tomates avec salade et avocat" loading="lazy" decoding="async"></div>
           <section class="detail-section"><h2>Ingrédients nécessaires</h2><ul class="check-list"><li><input id="ingredient-eggs" type="checkbox" checked><label for="ingredient-eggs">2 œufs</label></li><li><input id="ingredient-tomato" type="checkbox"><label for="ingredient-tomato">1 tomate</label></li><li><input id="ingredient-oil" type="checkbox"><label for="ingredient-oil">1 c. à s. d'huile d'olive</label></li></ul></section>
           <section class="detail-section"><h2>Étapes de préparation</h2><ol class="steps"><li>Laver et couper la tomate en dés.</li><li>Battre les œufs dans un bol.</li><li>Cuire à la poêle pendant 5 minutes.</li></ol></section>
           <div class="bottom-action"><button class="primary-button" id="cooked-button" type="button">✓ J'ai tout cuisiné !</button></div>
