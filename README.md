@@ -2,7 +2,7 @@
 
 Application web Mobile-First conçue pour permettre aux étudiants et aux personnes pressées de trouver rapidement une idée de repas avec les ingrédients disponibles dans leur réfrigérateur.
 
-Site : https://volcanohg.github.io/M291-Volkan/ *(à mettre à jour avec votre lien mediamatique.ch si différent)*
+Site : https://viek.eleves.mediamatique.ch/recette-express/
 
 - **Dossier Design Recette Express :** [Consulter le Dossier Design complet](./design/)
 - **Direction visuelle :** Piste B (Chaleureuse / Terroir)
