@@ -83,3 +83,6 @@ J'utilise l'intelligence artificielle comme un outil d'assistance pour coder, to
 * [YouTube](https://www.youtube.com)
 * [Design Inspiration](https://www.behance.net)
 * [Gemini](https://gemini.google.com)
+
+## État du projet
+- **Lighthouse (mediamatique.ch) :** Accessibility `96` · Best Practices `100`
